@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MiniGame Platform</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header>
+      <div class="brand">
+        <h1>MiniGame Platform</h1>
+        <p>Play quick browser minigames: reaction time, color match, and quick math.</p>
+      </div>
+      <nav>
+        <button class="nav-button active" data-game="home">Home</button>
+        <button class="nav-button" data-game="reaction">Reaction Time</button>
+        <button class="nav-button" data-game="color">Color Match</button>
+        <button class="nav-button" data-game="math">Quick Math</button>
+      </nav>
+    </header>
+
+    <main>
+      <section id="home" class="page active">
+        <h2>Choose a minigame</h2>
+        <div class="game-grid">
+          <article class="card" data-game="reaction">
+            <h3>Reaction Time</h3>
+            <p>Tap when the screen turns green and beat your best time.</p>
+          </article>
+          <article class="card" data-game="color">
+            <h3>Color Match</h3>
+            <p>Select the correct color as fast as possible.</p>
+          </article>
+          <article class="card" data-game="math">
+            <h3>Quick Math</h3>
+            <p>Solve simple arithmetic before the clock runs out.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="reaction" class="page">
+        <h2>Reaction Time</h2>
+        <div class="game-panel">
+          <div id="reaction-display" class="reaction-box">Click to start</div>
+          <div class="info-bar">
+            <span>Result: <strong id="reaction-result">--</strong></span>
+            <span>Best: <strong id="reaction-best">--</strong></span>
+          </div>
+          <button id="reaction-reset" class="secondary-button">Reset Best</button>
+        </div>
+      </section>
+
+      <section id="color" class="page">
+        <h2>Color Match</h2>
+        <div class="game-panel">
+          <div class="instruction">
+            <p id="color-prompt">Press the button that matches the color name.</p>
+          </div>
+          <div id="color-buttons" class="button-grid"></div>
+          <div class="info-bar">
+            <span>Score: <strong id="color-score">0</strong></span>
+            <span>Streak: <strong id="color-streak">0</strong></span>
+          </div>
+        </div>
+      </section>
+
+      <section id="math" class="page">
+        <h2>Quick Math</h2>
+        <div class="game-panel">
+          <div class="math-question">
+            <span id="math-question">Ready?</span>
+          </div>
+          <input id="math-answer" type="number" inputmode="numeric" autocomplete="off" placeholder="Your answer" />
+          <div class="info-bar">
+            <span>Correct: <strong id="math-correct">0</strong></span>
+            <span>Remaining: <strong id="math-left">10</strong></span></span>
+          </div>
+          <button id="math-submit">Submit</button>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
